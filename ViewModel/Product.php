@@ -178,10 +178,7 @@ class Product implements ArgumentInterface
                 $children[$key] = $this->stringFormatter->getFormattedProductSku($childProduct);
             }
         }
-        /**
-         * @noinspection PhpParamsInspection 
-         */
-        $this->bvLogger->info($children);
+        $this->bvLogger->info('Configurable product children', ['children' => $children]);
 
         return $this->stringFormatter->jsonEncode($children);
     }
